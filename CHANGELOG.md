@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.18.3] - 2026-12-08
+
+- updated `automatiqal` to its latest version (new properties to set in virtual proxy create/update)
+
 ## [0.18.2] - 2026-12-08
 
 - removed postinstall script. its not needed anyway

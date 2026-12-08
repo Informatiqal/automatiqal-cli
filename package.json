@@ -1,6 +1,6 @@
 {
   "name": "automatiqal-cli",
-  "version": "0.18.2",
+  "version": "0.18.3",
   "description": "CLI wrapper for automatiqal",
   "author": {
     "email": "info@informatiqal.com",
@@ -74,7 +74,7 @@
     "@types/js-yaml": "^4.0.9",
     "@types/node": "26.6.11",
     "@types/node-fetch": "^2.6.13",
-    "automatiqal": "^0.15.3",
+    "automatiqal": "^0.15.4",
     "console-table-printer": "^2.16.1",
     "convert-csv-to-json": "^4.106.0",
     "dotenv": "18.0.10",
@@ -84,7 +84,7 @@
     "jsonexport": "^3.2.0",
     "node-fetch": "^3.3.2",
     "nyc": "18.0.0",
-    "rollup": "^4.70.0",
+    "rollup": "^4.70.1",
     "rollup-plugin-delete": "3.0.2",
     "rollup-plugin-polyfill-node": "^0.13.0",
     "ts-node": "10.9.2",
