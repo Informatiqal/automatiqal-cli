@@ -9,41 +9,31 @@ import json from "@rollup/plugin-json";
 const pkg = JSON.parse(readFileSync("./package.json"));
 
 export default [
-  {
-    input: "src/index.ts",
-    output: {
-      sourcemap: true,
-      // file: pkg.main,
-      dir: "dist",
-      format: "es",
-    },
-
-    external: ["fs", "https", "os", "events"],
-    plugins: [
-      del({
-        targets: "dist/*",
-      }),
-      nodeResolve(),
-      json(),
-      commonjs(),
-      typescript(),
-      replace({
-        values: {
-          __VERSION: pkg.version,
+    {
+        input: "src/index.ts",
+        output: {
+            dir: "dist",
+            format: "es",
+            sourcemap: process.env.NODE_ENV == "prod" ? false : true,
         },
-        preventAssignment: true,
-      }),
-    ],
-  },
-  {
-    input: "check-version.js",
-    output: {
-      sourcemap: false,
-      file: "dist/check-version.js",
-      format: "es",
+        external: ["fs", "https", "os", "events"],
+        plugins: [
+            del({
+                targets: "dist/*",
+            }),
+            nodeResolve(),
+            json(),
+            commonjs(),
+            typescript({
+                sourceMap: process.env.NODE_ENV == "prod" ? false : true,
+                inlineSourceMap: process.env.NODE_ENV == "prod" ? false : true,
+            }),
+            replace({
+                values: {
+                    __VERSION: pkg.version,
+                },
+                preventAssignment: true,
+            }),
+        ],
     },
-
-    external: ["fs"],
-    plugins: [commonjs(), nodeResolve()],
-  },
 ];
